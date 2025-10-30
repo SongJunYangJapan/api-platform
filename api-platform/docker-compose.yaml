@@ -1,0 +1,11 @@
+services:
+    api:
+        restart: always
+        hostname: api
+        build: .
+        ports:
+            - '7777:80'
+        volumes:
+            - "./app:/app/app"
+            - "./data:/app/data"
+        command: /start-reload.sh
